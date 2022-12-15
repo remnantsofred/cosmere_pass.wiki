@@ -4,9 +4,9 @@ Welcome to the classpass_clone wiki!
 
 [Classpass Clone Live]() (coming soon)
 
-* Feature List
-* Schema
-* Sample State
-* Frontend Routes and Components
-* Backend Routes
+* [Feature List](feature-list)
+* [Schema](schema)
+* [Sample State](sample-state)
+* [Frontend Routes and Components](frontend-routes-and-components)
+* [Backend Routes](backend-routes)
 
