@@ -1,4 +1,1 @@
 # Schema
-
-## `users`
-
