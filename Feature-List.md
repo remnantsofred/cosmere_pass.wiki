@@ -25,5 +25,6 @@
 
 ### 6. Favorites (01/11/2023, 1 day)
 * Logged in users can favorite classes and locations
+* Logged in users can search by favorites
 
 ### 7. Production README (01/12/2023, 1 day)
