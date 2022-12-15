@@ -5,7 +5,7 @@
 ### 2. User Auth (12/23/2022, 2 days)
 * Users can sign up, sign in, and log out
 * Users can use a demo login to try the site
-* Users can't use certain features without logging in (search, book class) 
+* Users can't use certain features without logging in (search, book class, write reviews, favorite classes) 
 
 ### 3. Classes (01/03/2023, 2 days)
 * Logged in users can view all classes
