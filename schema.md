@@ -11,12 +11,12 @@
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
 
-* index on username, unique: true
-* index on email, unique: true
-* index on session_token, unique: true
-* has_many reservations
-* has_many favorites
-* has_many reviews
+* index on `username, unique: true`
+* index on `email, unique: true`
+* index on `session_token, unique: true`
+* `has_many reservations`
+* `has_many favorites`
+* `has_many reviews`
 
 ## `classes`
 | **column name** | **data type** | **details**                    |
@@ -32,10 +32,11 @@
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
-* has_many reviews
-* has_many reservations
-* has_many favorites
-* belongs_to location
+* `location_id` references `location`
+* `belongs_to location`
+* `has_many reviews`
+* `has_many reservations`
+* `has_many favorites`
 
 ## `reservations`
 | **column name** | **data type** | **details**                    |
@@ -46,12 +47,12 @@
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
-* user_id references users
-* class_id references class
-* index on [:class_id, :user_id], unique: true
-* belongs_to class
-* belongs_to user
-* belongs_to slot
+_* joins table_
+* `user_id` references `users`
+* `class_id` references `class`
+* index on `[:class_id, :user_id], unique: true`
+* `belongs_to class`
+* `belongs_to user`
 
 ## `locations`
 | **column name** | **data type** | **details**           |
@@ -62,8 +63,8 @@
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
 
-* has_many classes
-* has_many reviews
+* `has_many classes`
+* `has_many reviews`
 
 ## `reviews`
 | **column name** | **data type** | **details**                    |
@@ -76,12 +77,12 @@
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
-* reviewer_id references users
-* class_id references class
-* location_id references location
-* belongs_to class
-* belongs_to user
-* belongs_to location
+* `reviewer_id` references `users`
+* `class_id` references `class`
+* `location_id` references `location`
+* `belongs_to class`
+* `belongs_to user`
+* `belongs_to location`
 
 ## `favorites`
 | **column name** | **data type** | **details**                    |
@@ -92,8 +93,9 @@
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
-* user_id references users
-* class_id references class
-* index on [:class_id, :user_id], unique: true
-* belongs_to class
-* belongs_to user
+_* joins table_
+* `user_id` references `users`
+* `class_id` references `class`
+* index on `[:class_id, :user_id], unique: true`
+* `belongs_to class`
+* `belongs_to user`
