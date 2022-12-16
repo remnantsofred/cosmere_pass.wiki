@@ -85,18 +85,17 @@ _* joins table_
 | `id`            | bigint        | not null, primary key          |
 | `lesson_id`     | bigint        | not null, indexed, foreign key |
 | `reviewer_id`   | bigint        | not null, indexed, foreign key |
-| `location_id`   | bigint        | not null, indexed, foreign key |
 | `description`   | text          | not null                       |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
+_* joins table_
 * `reviewer_id` references `users`
 * `lesson_id` references `lesson`
-* `location_id` references `location`
 * index on `[:lesson_id, :reviewer_id], unique: true`
 * `belongs_to lessons`
 * `belongs_to user`
-* `belongs_to location`
+* `belongs_to location through lessons`
 
 ## `favorites`
 | **column name** | **data type** | **details**                    |
