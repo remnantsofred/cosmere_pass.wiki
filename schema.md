@@ -29,7 +29,7 @@
 
 * `location_id` references `location`
 * `belongs_to location`
-* `has_many lesson_date_ids`
+* `has_many lesson_dates`
 * `has_many reviews`
 * `has_many reservations`
 * `has_many favorites`
