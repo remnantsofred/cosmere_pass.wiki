@@ -91,8 +91,9 @@ _* joins table_
 | `updated_at`    | datetime      | not null                       |
 
 * `reviewer_id` references `users`
-* `lesson_id` references `class`
+* `lesson_id` references `lesson`
 * `location_id` references `location`
+* index on `[:lesson_id, :reviewer_id], unique: true`
 * `belongs_to lessons`
 * `belongs_to user`
 * `belongs_to location`
@@ -109,7 +110,7 @@ _* joins table_
 _* joins table_
 * `user_id` references `users`
 * `lesson_id` references `lesson`
-* index on `[:class_id, :user_id], unique: true`
-* `belongs_to class`
+* index on `[:lesson_id, :user_id], unique: true`
+* `belongs_to lesson`
 * `belongs_to user`
 
