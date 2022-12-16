@@ -18,41 +18,50 @@
 * `has_many favorites`
 * `has_many reviews`
 
-## `classes`
+## `lessons`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
 | `name`          | string        | not null                       |
-| `type`          | string        | not null                       |
+| `type`          | int           | not null                       |
 | `description`   | text          | not null                       |
-| `duration`      | integer       | not null                       |
 | `location_id`   | bigint        | not null, indexed, foreign key |
-| `date`          | datetime      | not null                       |
-| `start_time`    | datetime      | not null                       |
-| `created_at`    | datetime      | not null                       |
-| `updated_at`    | datetime      | not null                       |
 
 * `location_id` references `location`
 * `belongs_to location`
+* `has_many lesson_date_ids`
 * `has_many reviews`
 * `has_many reservations`
 * `has_many favorites`
 
 ## `reservations`
-| **column name** | **data type** | **details**                    |
-|-----------------|---------------|--------------------------------|
-| `id`            | bigint        | not null, primary key          |
-| `user_id`       | bigint        | not null, indexed, foreign key |
-| `class_id`      | bigint        | not null, indexed, foreign key |
-| `created_at`    | datetime      | not null                       |
-| `updated_at`    | datetime      | not null                       |
+| **column name**      | **data type** | **details**                    |
+|----------------------|---------------|--------------------------------|
+| `id`                 | bigint        | not null, primary key          |
+| `user_id`            | bigint        | not null, indexed, foreign key |
+| `lesson_date_id`     | bigint        | not null, indexed, foreign key |
+| `created_at`         | datetime      | not null                       |
+| `updated_at`         | datetime      | not null                       |
 
 _* joins table_
 * `user_id` references `users`
-* `class_id` references `class`
-* index on `[:class_id, :user_id], unique: true`
-* `belongs_to class`
+* `lesson_id` references `lesson`
+* index on `[:lesson_date_id, :user_id], unique: true`
+* `belongs_to` lesson_date
+* `belongs_to lesson through lesson_dates`
 * `belongs_to user`
+
+## `lesson_dates`
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | bigint        | not null, primary key          |
+| `lesson_id`     | bigint        | not null, indexed, foreign key |
+| `start_time`    | datetime      | not null                       |
+| `end_time`      | datetime      | not null                       |
+
+* `lesson_id` references `lesson`
+* `belongs_to lesson`
+
 
 ## `locations`
 | **column name** | **data type** | **details**           |
@@ -63,14 +72,14 @@ _* joins table_
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
 
-* `has_many classes`
+* `has_many lessons`
 * `has_many reviews`
 
 ## `reviews`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
-| `class_id`      | bigint        | not null, indexed, foreign key |
+| `lesson_id`     | bigint        | not null, indexed, foreign key |
 | `reviewer_id`   | bigint        | not null, indexed, foreign key |
 | `location_id`   | bigint        | not null, indexed, foreign key |
 | `description`   | text          | not null                       |
@@ -78,9 +87,9 @@ _* joins table_
 | `updated_at`    | datetime      | not null                       |
 
 * `reviewer_id` references `users`
-* `class_id` references `class`
+* `lesson_id` references `class`
 * `location_id` references `location`
-* `belongs_to class`
+* `belongs_to lessons`
 * `belongs_to user`
 * `belongs_to location`
 
@@ -89,13 +98,14 @@ _* joins table_
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
 | `user_id`       | bigint        | not null, indexed, foreign key |
-| `class_id`      | bigint        | not null, indexed, foreign key |
+| `lesson_id`     | bigint        | not null, indexed, foreign key |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
 _* joins table_
 * `user_id` references `users`
-* `class_id` references `class`
+* `lesson_id` references `lesson`
 * index on `[:class_id, :user_id], unique: true`
 * `belongs_to class`
 * `belongs_to user`
+
