@@ -26,6 +26,8 @@
 | `type`          | int           | not null                       |
 | `description`   | text          | not null                       |
 | `location_id`   | bigint        | not null, indexed, foreign key |
+| `created_at`    | datetime      | not null                       |
+| `updated_at`    | datetime      | not null                       |
 
 * `location_id` references `location`
 * `belongs_to location`
@@ -58,6 +60,8 @@ _* joins table_
 | `lesson_id`     | bigint        | not null, indexed, foreign key |
 | `start_time`    | datetime      | not null                       |
 | `end_time`      | datetime      | not null                       |
+| `created_at`    | datetime      | not null                       |
+| `updated_at`    | datetime      | not null                       |
 
 * `lesson_id` references `lesson`
 * `belongs_to lesson`
