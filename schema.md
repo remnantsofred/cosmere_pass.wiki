@@ -22,7 +22,7 @@
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
-| `name`          | string        | not null                       |
+| `title`         | string        | not null                       |
 | `type`          | int           | not null                       |
 | `description`   | text          | not null                       |
 | `location_id`   | bigint        | not null, indexed, foreign key |
