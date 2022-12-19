@@ -71,7 +71,7 @@ _* joins table_
 | **column name** | **data type** | **details**           |
 |-----------------|---------------|-----------------------|
 | `id`            | bigint        | not null, primary key |
-| `name`          | string        | not null              |
+| `location_name` | string        | not null              |
 | `description`   | text          | not null              |
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
