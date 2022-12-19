@@ -1,89 +1,85 @@
 ```
 {
   entities: {
-    lessons: {
-      1: {
-        id: 1,
-        title: "Advanced Windrunning",
-        type: 1,
-        description: "Squires must have sworn the second ideal. Advanced battle formations and gravitation lashings",
-        location_id: 1
-      },
-      2: {
-        id: 2,
-        title: "Soul Casting",
-        type: 1,
-        description: "Send your mind to shadesmar and learn to soulcast one material into another.",
-        location_id: 1
-      },
-      3: {
-        id: 3,
-        title: "Edgedancing",
-        type: 1,
-        description: "Ride the thinnest rope at speed, dance across rooftops, and move through a battlefield like a ribbon on the wind.",
-        location_id: 1
-      }
-    },
-    users: {
-      1: {
-        id: 1,
-        username: "dabbid",       
-      },
-      15: {
-        id: 15,
-        username: "bridge4forever",
-      }
-    },
-    reservations: {
-        1: {
-           id: 1, 
-           userId: 15,
-           lesson_date_id: 1
-        }
-    },
-    lesson_dates :{
-      1: {
-        id: 1,
-        lesson_id: 1,
-        start_time: "2022-12-30T08:00", 
-        end_time: "2022-12-30T11:00" 
-      },
-      2: {
-        id: 2,
-        lesson_id: 1,
-        start_time: "2023-01-05T08:00", 
-        end_time: "2023-01-05T11:00" 
-      },
-      3: {
-        id: 3,
-        lesson_id: 2,
-        start_time: "2023-01-05T17:00", 
-        end_time: "2023-01-05T18:30" 
-      }
-    },
     locations :{
       1: {
         id: 1,
-        location_name: Roshar,
+        locationName: "Roshar",
         description: "Roshar spans from Shinovar in the west, across Azir, Jah Keved, and Alethkar to the Unclaimed Hills in the East."
-      }
-    },
-    reviews :{
-      1: {
-        id: 1,
-        lesson_id: 1,
-        reviewer_id: 15,
-        body: "I can finally fly and it's the best feeling in the world."
+        lessons: [
+          2: {
+            id: 2,
+            title: "Soul Casting",
+            type: 1,
+            description: "Send your mind to shadesmar and learn to soulcast one material into another.",
+            averageRating: 0, // loop thru reviews array, calc avg rating
+            lessonDates: [
+              3: {
+                id: 3,
+                lessonId: 2,
+                startTime: "2023-01-05T17:00", 
+                endTime: "2023-01-05T18:30" 
+              }
+            ],
+            reviews: [],
+            
+          },
+          3: {
+            id: 3,
+            title: "Edgedancing",
+            type: 1,
+            description: "Ride the thinnest rope at speed, dance across rooftops, and move through a battlefield like a ribbon on the wind.",
+            locationId: 1,
+            lessonDates: [],
+            reviews: []
+          }
+        ],
+        favorite: false // boolean
+      },
+      2: {
+        id: 2,
+        locationName: "Shattered Plains",
+        description: "The Shattered Plains are a region of Roshar located on the border of the Frostlands and Unclaimed Hills, in the former territory of the Silver Kingdom of Natanatan."
+        lessons: [
+          1: {
+            id: 1,
+            title: "Advanced Windrunning",
+            type: 1,
+            description: "Squires must have sworn the second ideal. Advanced battle formations and gravitation lashings",
+            averageRating: 0, // loop thru reviews array, calc avg rating
+            lessonDates: [
+              1: {
+                id: 1,
+                lessonId: 1,
+                startTime: "2022-12-30T08:00", 
+                endTime: "2022-12-30T11:00", 
+                remainingSlots: 14, //this is calculated in rails. max_capacity minus reservations
+            
+              },
+              2: {
+                id: 2,
+                lessonId: 1,
+                startTime: "2023-01-05T08:00", 
+                endTime: "2023-01-05T11:00",
+                remainingSlots: 15 
+              }
+            ],
+            reviews: []
+          }
+        ],
+        favorite: false // boolean
       },
 
     },
-    favorites :{
-      1: {
-        id: 1,
-        user_id: 1,
-        lesson_id: 1
-      }
-    },
+    user: {
+      username: "dabbid",   
+        lessonDates: [],
+        favoriteLocations: [ "Shattered Plains"], // array of favorite location names 
+        reviews: [],
+        pastClasses: []    
+    }
+
+
   },
   ui: {
     loading: true/false,
@@ -95,4 +91,5 @@
   },
   session: { currentUserId: 15 }
 }
+
 ```
