@@ -18,6 +18,7 @@
 * `has_many favorites`
 * `has_many reviews`
 * `has_many lesson_dates through reservations`
+* `has_many favorite_classes through favorites`
 
 ## `lessons`
 | **column name** | **data type** | **details**                    |
