@@ -28,6 +28,7 @@
 | `type`          | int           | not null                       |
 | `description`   | text          | not null                       |
 | `location_id`   | bigint        | not null, indexed, foreign key |
+| `max_capacity`  | int           | not null                       |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
