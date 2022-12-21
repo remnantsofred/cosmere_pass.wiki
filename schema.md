@@ -50,7 +50,7 @@
 
 _* joins table_
 * `user_id` references `users`
-* `lesson_id` references `lesson`
+* `lesson_date_id` references `lesson_date`
 * index on `[:lesson_date_id, :user_id], unique: true`
 * `belongs_to` lesson_date
 * `belongs_to lesson through lesson_dates`
