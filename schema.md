@@ -25,10 +25,10 @@
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
 | `title`         | string        | not null                       |
-| `type`          | int           | not null                       |
+| `lesson_type`   | integer       | not null                       |
 | `description`   | text          | not null                       |
 | `location_id`   | bigint        | not null, indexed, foreign key |
-| `max_capacity`  | int           | not null                       |
+| `max_capacity`  | integer       | not null                       |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
