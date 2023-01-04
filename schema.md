@@ -43,7 +43,7 @@
 | **column name**      | **data type** | **details**                    |
 |----------------------|---------------|--------------------------------|
 | `id`                 | bigint        | not null, primary key          |
-| `user_id`            | bigint        | not null, indexed, foreign key |
+| `student_id`         | bigint        | not null, indexed, foreign key |
 | `lesson_date_id`     | bigint        | not null, indexed, foreign key |
 | `created_at`         | datetime      | not null                       |
 | `updated_at`         | datetime      | not null                       |
