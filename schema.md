@@ -49,12 +49,12 @@
 | `updated_at`         | datetime      | not null                       |
 
 _* joins table_
-* `user_id` references `users`
+* `student_id` references `users`
 * `lesson_date_id` references `lesson_date`
 * index on `[:lesson_date_id, :user_id], unique: true`
 * `belongs_to` lesson_date
 * `belongs_to lesson through lesson_dates`
-* `belongs_to user`
+* `belongs_to student`
 
 ## `lesson_dates`
 | **column name** | **data type** | **details**                    |
@@ -96,21 +96,21 @@ _* joins table_
 * `reviewer_id` references `users`
 * `lesson_id` references `lesson`
 * index on `[:lesson_id, :reviewer_id], unique: true`
-* `belongs_to lessons`
-* `belongs_to user`
+* `belongs_to lesson`
+* `belongs_to reviewer`
 * `belongs_to location through lessons`
 
 ## `favorites`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
-| `user_id`       | bigint        | not null, indexed, foreign key |
+| `student_id`    | bigint        | not null, indexed, foreign key |
 | `lesson_id`     | bigint        | not null, indexed, foreign key |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
 _* joins table_
-* `user_id` references `users`
+* `student_id` references `users`
 * `lesson_id` references `lesson`
 * index on `[:lesson_id, :user_id], unique: true`
 * `belongs_to lesson`
