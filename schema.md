@@ -81,6 +81,7 @@ _* joins table_
 
 * `has_many lessons`
 * `has_many reviews`
+* `has_many lesson_dates through lessons`
 
 ## `reviews`
 | **column name** | **data type** | **details**                    |
