@@ -68,7 +68,7 @@ _* joins table_
 
 * `lesson_id` references `lesson`
 * `belongs_to lesson`
-
+* `has_many reservations`
 
 ## `locations`
 | **column name** | **data type** | **details**           |
