@@ -88,6 +88,7 @@ _* joins table_
 | `id`            | bigint        | not null, primary key          |
 | `lesson_id`     | bigint        | not null, indexed, foreign key |
 | `reviewer_id`   | bigint        | not null, indexed, foreign key |
+| `rating`        | integer       | not null                       |
 | `body`          | text          | not null                       |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
