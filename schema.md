@@ -36,7 +36,7 @@
 * `belongs_to location`
 * `has_many lesson_dates`
 * `has_many reviews`
-* `has_many reservations`
+* `has_many reservations through lesson_dates`
 * `has_many favorites`
 
 ## `reservations`
