@@ -1,12 +1,11 @@
-Welcome to the classpass_clone wiki!
+Welcome to the cosmerepass wiki!
 
-# Classpass_Clone Design Documents
+# Cosmerepass Design Documents
 
-[Classpass Clone Live]() (coming soon)
+[Cosmerepass Live](https://cosmere-pass.onrender.com/) 
 
 * [Feature List](feature-list)
 * [Schema](schema)
 * [Sample State](sample-state)
 * [Frontend Routes and Components](frontend-routes-and-components)
 * [Backend Routes](backend-routes)
-
